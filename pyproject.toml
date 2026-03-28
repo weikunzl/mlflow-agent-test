@@ -1,0 +1,40 @@
+[project]
+name = "algo-service"
+version = "0.1.0"
+description = "Algorithm service scaffold with uv, Docker, GPU support, and unified API error handling."
+readme = "README.md"
+requires-python = ">=3.11,<3.12"
+dependencies = [
+    "fastapi==0.115.0",
+    "uvicorn[standard]==0.30.6",
+    "pydantic==2.9.2",
+    "pydantic-settings==2.5.2",
+    "PyYAML==6.0.1",
+    "torch==2.2.2",
+    "torchvision==0.17.2",
+    "torchaudio==2.2.2",
+    "tensorflow==2.15.1",
+    "jax==0.4.31",
+    "numpy==1.26.4",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest==8.3.3",
+    "httpx==0.27.2",
+]
+
+[tool.uv]
+index-url = "https://nexus.chemlex.com/repository/group-pypi/simple"
+extra-index-url = []
+allow-insecure-host = ["10.3.0.41","nexus.chemlex.com"]
+
+[tool.uv.sources]
+
+[tool.pytest.ini_options]
+minversion = "8.0"
+addopts = "-q"
+testpaths = [
+    "tests",
+]
+

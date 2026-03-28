@@ -1,0 +1,9 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: algo-service-config
+data:
+  app_env: "prod"
+  dependency_service_base_url: "http://dependency-service.prod.svc.cluster.local"
+  model_store_url: "http://model-store.prod.svc.cluster.local"
+

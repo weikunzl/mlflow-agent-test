@@ -1,0 +1,5 @@
+app_name: algo-service
+dependency_service_base_url: "http://dependency-service.test.svc.cluster.local"
+model_store_url: "http://model-store.test.svc.cluster.local"
+log_level: "DEBUG"
+

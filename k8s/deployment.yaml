@@ -1,0 +1,49 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: algo-service
+  labels:
+    app: algo-service
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: algo-service
+  template:
+    metadata:
+      labels:
+        app: algo-service
+    spec:
+      containers:
+        - name: algo-service
+          image: algo-service:0.1.0
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8080
+          env:
+            - name: APP_APP_ENV
+              valueFrom:
+                configMapKeyRef:
+                  name: algo-service-config
+                  key: app_env
+            - name: APP_DEPENDENCY_SERVICE_BASE_URL
+              valueFrom:
+                configMapKeyRef:
+                  name: algo-service-config
+                  key: dependency_service_base_url
+            - name: APP_MODEL_STORE_URL
+              valueFrom:
+                configMapKeyRef:
+                  name: algo-service-config
+                  key: model_store_url
+          resources:
+            requests:
+              cpu: "1"
+              memory: "4Gi"
+              nvidia.com/gpu: "1"
+            limits:
+              cpu: "2"
+              memory: "8Gi"
+              nvidia.com/gpu: "1"
+      restartPolicy: Always
+
