@@ -38,3 +38,6 @@ testpaths = [
     "tests",
 ]
 
+[tool.pyright]
+extraPaths = ["src"]
+
